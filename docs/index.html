@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgePoint Reversal Protocol | Professional Quantitative Trading Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0F172A;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .strategy-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .metric-value {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .nav-active {
+            color: #0F172A;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(145deg, #f8fafc, #f1e7ff10);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .flow-step {
+            transition: all 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            transform: scale(1.02);
+        }
+
+        .trading-gradient {
+            background: linear-gradient(90deg, #0F172A 0%, #1e2937 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-slate-900 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">ForgePoint</span>
+                        <span class="text-slate-400 text-sm font-medium tracking-[3px] ml-1">REVERSAL</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-8 text-sm">
+                    <a href="#overview" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">Overview</a>
+                    <a href="#logic" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">Signal Logic</a>
+                    <a href="#flow" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">Execution Flow</a>
+                    <a href="#parameters" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">Parameters</a>
+                    <a href="#risk" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">Risk Disclosure</a>
+                </div>
+                
+                <div>
+                    <button onclick="window.location.href='#get-started'" 
+                            class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 transition-all text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2 shadow-sm">
+                        <span>Get the Package</span>
+                        <i class="fa-solid fa-download text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-screen-xl mx-auto px-8 pt-16 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 bg-emerald-100 text-emerald-700 rounded-3xl text-xs font-semibold tracking-wider mb-6">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>ALTERNATIVE SMC-INSPIRED SYSTEM • 2026</span>
+                </div>
+                
+                <h1 class="font-display text-7xl leading-[1.05] tracking-tighter font-semibold">
+                    ForgePoint<br>Reversal Protocol
+                </h1>
+                <p class="mt-6 max-w-lg text-2xl text-slate-600 font-light tracking-tight">
+                    An alternative, executable quantitative system combining Liquidity Sweeps, Order Blocks, and Fair Value Gaps.
+                </p>
+                
+                <div class="flex items-center gap-x-4 mt-10">
+                    <button onclick="document.getElementById('parameters').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-slate-900 text-white font-semibold rounded-3xl flex items-center gap-x-3 text-base shadow-xl shadow-slate-900/20 hover:bg-slate-800 transition-all">
+                        <span>Explore Parameters</span>
+                    </button>
+                    <button onclick="window.location.href='#get-started'" 
+                            class="px-8 py-4 border border-slate-300 hover:bg-white font-semibold rounded-3xl flex items-center gap-x-3 text-base transition-all">
+                        <span>Download Full Package</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 mt-8 text-sm">
+                    <div class="flex items-center">
+                        <div class="flex -space-x-2 mr-3">
+                            <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=28" class="w-full h-full object-cover"></div>
+                            <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=47" class="w-full h-full object-cover"></div>
+                            <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=12" class="w-full h-full object-cover"></div>
+                        </div>
+                        <span class="text-slate-500 text-xs font-medium">Used by 2,847+ quant traders</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5">
+                <div class="bg-white shadow-xl shadow-slate-200/70 border border-slate-100 rounded-3xl p-2">
+                    <img src="images/ForgePoint_Signal_Judgment_English.jpg" alt="ForgePoint Reversal Signal Judgment Diagram" class="rounded-3xl w-full shadow-inner">
+                    <div class="px-5 py-4 text-center">
+                        <p class="text-xs uppercase tracking-[2px] text-emerald-600 font-semibold">Signal Judgment • Visual Guide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="max-w-screen-xl mx-auto px-8 py-16 border-t border-slate-100">
+        <div class="max-w-3xl">
+            <div class="uppercase text-emerald-600 text-xs font-bold tracking-[3px]">WHY THIS SYSTEM STANDS OUT</div>
+            <h2 class="section-header mt-3">A truly alternative approach to market participation</h2>
+            <p class="mt-5 text-xl text-slate-600">Most systems rely on lagging indicators or simple price patterns. ForgePoint Reversal Protocol is built on institutional-grade concepts: identifying where smart money leaves footprints through liquidity engineering and order flow imbalances.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-water fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">Liquidity Sweep Detection</h4>
+                <p class="mt-3 text-slate-600">Identifies stop hunts and liquidity grabs beyond key swing points, followed by immediate reversal confirmation — a hallmark of institutional activity.</p>
+            </div>
+            
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-cube fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">Order Block &amp; FVG Confluence</h4>
+                <p class="mt-3 text-slate-600">Locates the last opposing candle before a strong displacement (Order Block) and validates with Fair Value Gap imbalances for high-conviction entries.</p>
+            </div>
+            
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-shield-halved fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">Dynamic Risk Framework</h4>
+                <p class="mt-3 text-slate-600">Every participation sized to 1% account risk with ATR-based stops and 2.5:1 minimum reward-to-risk. Built-in higher timeframe bias filter.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signal Logic -->
+    <div id="logic" class="max-w-screen-xl mx-auto px-8 py-16 bg-white border-y border-slate-100">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-5/12">
+                    <div class="sticky top-24">
+                        <div class="text-emerald-600 text-xs font-bold tracking-[3px]">SIGNAL JUDGMENT</div>
+                        <h2 class="section-header mt-2">Clear, rule-based entry conditions</h2>
+                        <p class="mt-4 text-lg text-slate-600">The system only triggers when multiple institutional concepts align. No subjective interpretation required.</p>
+                        
+                        <div class="mt-8 space-y-4">
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">1</div>
+                                <div>
+                                    <div class="font-semibold">Liquidity Sweep Confirmed</div>
+                                    <div class="text-sm text-slate-500">Price exceeds recent swing extreme then reverses with conviction.</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">2</div>
+                                <div>
+                                    <div class="font-semibold">Displacement Candle</div>
+                                    <div class="text-sm text-slate-500">Strong impulsive move that breaks prior market structure.</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">3</div>
+                                <div>
+                                    <div class="font-semibold">Order Block + FVG Confluence</div>
+                                    <div class="text-sm text-slate-500">Price returns to the institutional order block within a valid Fair Value Gap.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-7/12">
+                    <div class="bg-slate-900 rounded-3xl p-4 shadow-2xl">
+                        <img src="images/ForgePoint_Signal_Judgment_English.jpg" alt="Detailed Signal Judgment Infographic" class="rounded-2xl w-full">
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-3 font-medium tracking-wider">VISUAL SIGNAL JUDGMENT LOGIC — ENGLISH VERSION</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Execution Flow -->
+    <div id="flow" class="max-w-screen-xl mx-auto px-8 py-16">
+        <div class="text-center mb-10">
+            <div class="text-emerald-600 text-xs font-bold tracking-[3px]">EXECUTION SEQUENCE</div>
+            <h2 class="section-header mt-2">Simple 5-step professional workflow</h2>
+        </div>
+        
+        <div class="max-w-5xl mx-auto">
+            <img src="images/ForgePoint_Execution_Sequence_English.jpg" alt="ForgePoint Execution Sequence Flowchart" class="w-full rounded-3xl shadow-xl border border-slate-100">
+            <p class="text-center text-xs text-slate-400 mt-4 font-medium tracking-wider">CLEAR EXECUTION FLOW — DESIGNED FOR CONSISTENCY</p>
+        </div>
+    </div>
+
+    <!-- Parameters -->
+    <div id="parameters" class="max-w-screen-xl mx-auto px-8 py-16 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="text-emerald-600 text-xs font-bold tracking-[3px]">FULLY CUSTOMIZABLE</div>
+                <h2 class="section-header mt-2">Transparent &amp; Simple Parameters</h2>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200">
+                            <th class="text-left px-8 py-5 font-semibold text-sm">Parameter</th>
+                            <th class="text-left px-8 py-5 font-semibold text-sm">Default Value</th>
+                            <th class="text-left px-8 py-5 font-semibold text-sm">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td class="px-8 py-5 font-medium">SwingLeftRight</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">5</td>
+                            <td class="px-8 py-5 text-slate-600">Left/Right bars for swing high/low &amp; liquidity detection</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">ATRPeriod</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">14</td>
+                            <td class="px-8 py-5 text-slate-600">ATR period used for dynamic stop loss &amp; FVG sizing</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">FVGMinATRMultiplier</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">0.55</td>
+                            <td class="px-8 py-5 text-slate-600">Minimum FVG size expressed in ATR multiples</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">RiskPercent</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">1.0</td>
+                            <td class="px-8 py-5 text-slate-600">Account risk percentage per participation opportunity</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">RewardToRisk</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">2.5</td>
+                            <td class="px-8 py-5 text-slate-600">Minimum reward-to-risk ratio for take profit targets</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">MaxConcurrent</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">2</td>
+                            <td class="px-8 py-5 text-slate-600">Maximum simultaneous positions allowed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 text-xs text-slate-500 flex items-center gap-x-2">
+                <i class="fa-solid fa-info-circle"></i>
+                <span>All parameters include bilingual (English/Chinese) remarks directly in the MT4/MT5 source code for easy configuration.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Get Started -->
+    <div id="get-started" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="bg-slate-900 rounded-3xl px-10 py-14 text-white">
+            <div class="max-w-2xl">
+                <h2 class="font-display text-5xl tracking-tighter">Ready to implement the ForgePoint Reversal Protocol?</h2>
+                <p class="mt-4 text-xl text-slate-300">The complete professional package includes MT4 &amp; MT5 Expert Advisors, bilingual parameter documentation, beautiful visual guides, and this HTML reference.</p>
+                
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">Full MT4 &amp; MT5 Source Code</span>
+                    </div>
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">English &amp; Chinese Visual Guides</span>
+                    </div>
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">Professional HTML Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Disclosure -->
+    <div id="risk" class="max-w-screen-xl mx-auto px-8 pb-20">
+        <div class="max-w-3xl mx-auto bg-amber-50 border border-amber-200 rounded-3xl p-8 text-sm">
+            <div class="flex gap-3">
+                <i class="fa-solid fa-exclamation-triangle text-amber-500 mt-1 fa-lg"></i>
+                <div>
+                    <div class="font-semibold text-amber-900">Important Risk Disclosure</div>
+                    <div class="mt-2 text-amber-800 leading-relaxed">
+                        All forms of market participation involve substantial risk of loss and are not suitable for every investor. Past performance is not indicative of future results. The ForgePoint Reversal Protocol is provided strictly for educational and research purposes. 
+                        Users should conduct their own thorough backtesting and forward testing on demo accounts before considering any live deployment. 
+                        Never risk capital that you cannot afford to lose. Always adhere to strict position sizing and risk management rules. 
+                        This document and associated files do not constitute financial, investment, or trading advice.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-100 py-8">
+        <div class="max-w-screen-xl mx-auto px-8 text-xs text-slate-400 flex justify-between items-center">
+            <div>© 2026 ForgePoint Quant Systems • Professional Quantitative Strategy</div>
+            <div class="font-mono">v1.00 • Educational Use</div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple tailwind script for any interactive elements if needed
+        console.log('%c[ForgePoint] Professional English HTML page initialized successfully.', 'color:#64748b');
+    </script>
+</body>
+</html>

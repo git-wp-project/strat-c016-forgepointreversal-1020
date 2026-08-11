@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgePoint 反转协议 | 专业量化交易策略</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .section-header {
+            font-size: 2.1rem;
+            line-height: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .strategy-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-active {
+            color: #0F172A;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-slate-900 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-3xl tracking-tighter">ForgePoint</span>
+                        <span class="text-slate-400 text-sm font-medium tracking-[3px] ml-1">反转协议</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-8 text-sm">
+                    <a href="#overview" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">概览</a>
+                    <a href="#logic" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">信号逻辑</a>
+                    <a href="#flow" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">执行流程</a>
+                    <a href="#parameters" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">参数设置</a>
+                    <a href="#risk" class="font-medium text-slate-600 hover:text-slate-900 transition-colors">风险提示</a>
+                </div>
+                
+                <div>
+                    <button onclick="window.location.href='#get-started'" 
+                            class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 transition-all text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2 shadow-sm">
+                        <span>获取完整包</span>
+                        <i class="fa-solid fa-download text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-screen-xl mx-auto px-8 pt-16 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 bg-emerald-100 text-emerald-700 rounded-3xl text-xs font-semibold tracking-wider mb-6">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>另类SMC启发系统 • 2026</span>
+                </div>
+                
+                <h1 class="text-6xl leading-[1.05] tracking-tighter font-bold">
+                    ForgePoint<br>反转协议
+                </h1>
+                <p class="mt-6 max-w-lg text-2xl text-slate-600 font-light tracking-tight">
+                    结合流动性扫荡、订单块与公允价值缺口的另类、可执行量化系统。
+                </p>
+                
+                <div class="flex items-center gap-x-4 mt-10">
+                    <button onclick="document.getElementById('parameters').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-slate-900 text-white font-semibold rounded-3xl flex items-center gap-x-3 text-base shadow-xl shadow-slate-900/20 hover:bg-slate-800 transition-all">
+                        <span>查看参数</span>
+                    </button>
+                    <button onclick="window.location.href='#get-started'" 
+                            class="px-8 py-4 border border-slate-300 hover:bg-white font-semibold rounded-3xl flex items-center gap-x-3 text-base transition-all">
+                        <span>下载完整包</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5">
+                <div class="bg-white shadow-xl shadow-slate-200/70 border border-slate-100 rounded-3xl p-2">
+                    <img src="images/ForgePoint_Signal_Judgment_Chinese.jpg" alt="ForgePoint 反转信号判断图" class="rounded-3xl w-full shadow-inner">
+                    <div class="px-5 py-4 text-center">
+                        <p class="text-xs uppercase tracking-[2px] text-emerald-600 font-semibold">信号判断 • 可视化指南</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="max-w-screen-xl mx-auto px-8 py-16 border-t border-slate-100">
+        <div class="max-w-3xl">
+            <div class="uppercase text-emerald-600 text-xs font-bold tracking-[3px]">为何此系统脱颖而出</div>
+            <h2 class="section-header mt-3">真正另类的市场参与方式</h2>
+            <p class="mt-5 text-xl text-slate-600">大多数系统依赖滞后指标或简单价格形态。ForgePoint 反转协议基于机构级概念构建：通过识别智能资金通过流动性工程和订单流失衡留下的足迹。</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-water fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">流动性扫荡检测</h4>
+                <p class="mt-3 text-slate-600">识别关键摆动点之外的止损猎杀和流动性抓取，随后立即反转确认 —— 这是机构活动的标志。</p>
+            </div>
+            
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-cube fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">订单块与FVG共振</h4>
+                <p class="mt-3 text-slate-600">定位强劲位移前的最后一个反向K线（订单块），并通过公允价值缺口失衡进行验证，实现高确信度入场。</p>
+            </div>
+            
+            <div class="strategy-card bg-white border border-slate-100 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-shield-halved fa-lg"></i>
+                </div>
+                <h4 class="font-semibold text-xl">动态风险框架</h4>
+                <p class="mt-3 text-slate-600">每笔参与严格按账户1%风险 sizing，基于ATR的止损，以及最低2.5:1的风险回报比。内置更高时间框架偏向过滤。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signal Logic -->
+    <div id="logic" class="max-w-screen-xl mx-auto px-8 py-16 bg-white border-y border-slate-100">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="lg:w-5/12">
+                <div class="sticky top-24">
+                    <div class="text-emerald-600 text-xs font-bold tracking-[3px]">信号判断</div>
+                    <h2 class="section-header mt-2">清晰、基于规则的入场条件</h2>
+                    <p class="mt-4 text-lg text-slate-600">仅当多个机构概念对齐时系统才触发。无需主观解读。</p>
+                    
+                    <div class="mt-8 space-y-4">
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">1</div>
+                            <div>
+                                <div class="font-semibold">流动性扫荡确认</div>
+                                <div class="text-sm text-slate-500">价格突破近期摆动极值后以决心反转。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">2</div>
+                            <div>
+                                <div class="font-semibold">位移K线</div>
+                                <div class="text-sm text-slate-500">打破先前市场结构的强劲推动性移动。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">3</div>
+                            <div>
+                                <div class="font-semibold">订单块 + FVG 共振</div>
+                                <div class="text-sm text-slate-500">价格回撤至机构订单块并处于有效公允价值缺口内。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-7/12">
+                <div class="bg-slate-900 rounded-3xl p-4 shadow-2xl">
+                    <img src="images/ForgePoint_Signal_Judgment_Chinese.jpg" alt="ForgePoint 反转信号判断信息图" class="rounded-2xl w-full">
+                </div>
+                <p class="text-center text-xs text-slate-400 mt-3 font-medium tracking-wider">信号判断逻辑可视化 — 中文版</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Execution Flow -->
+    <div id="flow" class="max-w-screen-xl mx-auto px-8 py-16">
+        <div class="text-center mb-10">
+            <div class="text-emerald-600 text-xs font-bold tracking-[3px]">执行流程</div>
+            <h2 class="section-header mt-2">简洁专业的五步工作流</h2>
+        </div>
+        
+        <div class="max-w-5xl mx-auto">
+            <img src="images/ForgePoint_Execution_Sequence_Chinese.jpg" alt="ForgePoint 执行流程图" class="w-full rounded-3xl shadow-xl border border-slate-100">
+            <p class="text-center text-xs text-slate-400 mt-4 font-medium tracking-wider">清晰执行流程 — 专为一致性设计</p>
+        </div>
+    </div>
+
+    <!-- Parameters -->
+    <div id="parameters" class="max-w-screen-xl mx-auto px-8 py-16 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="text-emerald-600 text-xs font-bold tracking-[3px]">完全可定制</div>
+                <h2 class="section-header mt-2">透明且简单的参数</h2>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200">
+                            <th class="text-left px-8 py-5 font-semibold text-sm">参数名称</th>
+                            <th class="text-left px-8 py-5 font-semibold text-sm">默认值</th>
+                            <th class="text-left px-8 py-5 font-semibold text-sm">说明</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td class="px-8 py-5 font-medium">SwingLeftRight</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">5</td>
+                            <td class="px-8 py-5 text-slate-600">用于摆动高低点与流动性检测的左右K线数</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">ATRPeriod</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">14</td>
+                            <td class="px-8 py-5 text-slate-600">用于动态止损与FVG尺寸计算的ATR周期</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">FVGMinATRMultiplier</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">0.55</td>
+                            <td class="px-8 py-5 text-slate-600">公允价值缺口最小尺寸（ATR倍数）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">RiskPercent</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">1.0</td>
+                            <td class="px-8 py-5 text-slate-600">每笔参与机会的账户风险百分比</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">RewardToRisk</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">2.5</td>
+                            <td class="px-8 py-5 text-slate-600">止盈目标的最低风险回报比率</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5 font-medium">MaxConcurrent</td>
+                            <td class="px-8 py-5 font-mono text-emerald-600">2</td>
+                            <td class="px-8 py-5 text-slate-600">允许的最大同时持仓数量</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 text-xs text-slate-500 flex items-center gap-x-2">
+                <i class="fa-solid fa-info-circle"></i>
+                <span>所有参数在 MT4/MT5 源代码中均带有中英双语精简备注，便于配置。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Get Started -->
+    <div id="get-started" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="bg-slate-900 rounded-3xl px-10 py-14 text-white">
+            <div class="max-w-2xl">
+                <h2 class="font-bold text-5xl tracking-tighter">准备好部署 ForgePoint 反转协议了吗？</h2>
+                <p class="mt-4 text-xl text-slate-300">完整专业包包含 MT4 与 MT5 智能交易系统、中英双语参数文档、精美可视化指南以及本 HTML 参考页面。</p>
+                
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">完整 MT4 &amp; MT5 源代码</span>
+                    </div>
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">中英文可视化指南</span>
+                    </div>
+                    <div class="px-6 py-3 bg-white/10 backdrop-blur rounded-3xl text-sm flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="font-medium">专业 HTML 文档</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Disclosure -->
+    <div id="risk" class="max-w-screen-xl mx-auto px-8 pb-20">
+        <div class="max-w-3xl mx-auto bg-amber-50 border border-amber-200 rounded-3xl p-8 text-sm">
+            <div class="flex gap-3">
+                <i class="fa-solid fa-exclamation-triangle text-amber-500 mt-1 fa-lg"></i>
+                <div>
+                    <div class="font-semibold text-amber-900">重要风险提示</div>
+                    <div class="mt-2 text-amber-800 leading-relaxed">
+                        所有形式的市场参与均涉及重大损失风险，并非适合每位投资者。过往表现并不代表未来结果。ForgePoint 反转协议仅供教育与研究目的提供。
+                        用户在考虑任何实盘部署前，应自行进行彻底的回测与模拟盘正向测试。
+                        请勿使用您无法承受损失的资金。始终遵守严格的仓位管理和风险规则。
+                        本文档及相关文件不构成任何财务、投资或交易建议。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-100 py-8">
+        <div class="max-w-screen-xl mx-auto px-8 text-xs text-slate-400 flex justify-between items-center">
+            <div>© 2026 ForgePoint Quant Systems • 专业量化策略</div>
+            <div class="font-mono">v1.00 • 仅供教育使用</div>
+        </div>
+    </footer>
+</body>
+</html>
